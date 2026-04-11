@@ -1,0 +1,21 @@
+{
+  "appTitle": "Bloc de Notas Online",
+  "newNote": "Nueva Nota",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "settings": "Ajustes",
+  "privacyPolicy": "Política de Privacidad",
+  "darkMode": "Modo Oscuro",
+  "lightMode": "Modo Claro",
+  "systemMode": "Modo del Sistema",
+  "language": "Idioma",
+  "english": "Inglés",
+  "spanish": "Español",
+  "chinese": "Chino Simplificado",
+  "noNotes": "Aún no hay notas. ¡Crea una!",
+  "untitled": "Sin título",
+  "confirmDelete": "¿Estás seguro de que quieres eliminar esta nota?",
+  "cancel": "Cancelar",
+  "ok": "Aceptar",
+  "privacyPolicyContent": "Esta aplicación almacena todas tus notas localmente en tu dispositivo. Tus datos están cifrados mediante AES-256 y solo son legibles dentro de esta aplicación. No compartimos tus datos con ningún servicio externo ni terceros."
+}
