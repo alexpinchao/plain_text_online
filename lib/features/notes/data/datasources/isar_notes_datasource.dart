@@ -1,39 +1,51 @@
+import 'dart:async';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import '../models/note_model.dart';
 
 class IsarNotesDataSource {
-  late Future<Isar> db;
+  Isar? _db;
+  final Completer<void> _initCompleter = Completer<void>();
 
-  IsarNotesDataSource() {
-    db = _openDB();
+  Future<Isar> get db async {
+    if (_db != null) return _db!;
+    if (!_initCompleter.isCompleted) {
+      await _init();
+    }
+    return _db!;
   }
 
-  Future<Isar> _openDB() async {
-    final dir = await getApplicationDocumentsDirectory();
-    if (Isar.instanceNames.isEmpty) {
-      return await Isar.open(
-        [NoteModelSchema],
-        directory: dir.path,
-      );
+  Future<void> _init() async {
+    if (_initCompleter.isCompleted) return;
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      if (Isar.instanceNames.isEmpty) {
+        _db = await Isar.open(
+          [NoteModelSchema],
+          directory: dir.path,
+        );
+      } else {
+        _db = Isar.getInstance();
+      }
+      _initCompleter.complete();
+    } catch (e) {
+      _initCompleter.completeError(e);
     }
-    return Isar.getInstance()!;
   }
 
   Future<List<NoteModel>> getAllNotes() async {
     final isar = await db;
-    return await isar.noteModels.where().sortByUpdatedAtDesc().findAll();
+    return isar.noteModels.where().sortByUpdatedAtDesc().findAll();
   }
 
   Future<NoteModel?> getNoteById(String id) async {
     final isar = await db;
-    return await isar.noteModels.filter().idEqualTo(id).findFirst();
+    return isar.noteModels.filter().idEqualTo(id).findFirst();
   }
 
   Future<void> saveNote(NoteModel model) async {
     final isar = await db;
     await isar.writeTxn(() async {
-      // Find existing note by UUID to get its isarId
       final existing = await isar.noteModels.filter().idEqualTo(model.id).findFirst();
       if (existing != null) {
         model.isarId = existing.isarId;

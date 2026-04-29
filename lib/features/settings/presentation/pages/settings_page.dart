@@ -18,23 +18,31 @@ class SettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           _SectionHeader(title: l10n.darkMode),
-          RadioListTile<ThemeMode>(
-            title: Text(l10n.lightMode),
-            value: ThemeMode.light,
-            groupValue: settings.themeMode,
-            onChanged: (mode) => ref.read(settingsControllerProvider.notifier).setThemeMode(mode!),
-          ),
-          RadioListTile<ThemeMode>(
-            title: Text(l10n.darkMode),
-            value: ThemeMode.dark,
-            groupValue: settings.themeMode,
-            onChanged: (mode) => ref.read(settingsControllerProvider.notifier).setThemeMode(mode!),
-          ),
-          RadioListTile<ThemeMode>(
-            title: Text(l10n.systemMode),
-            value: ThemeMode.system,
-            groupValue: settings.themeMode,
-            onChanged: (mode) => ref.read(settingsControllerProvider.notifier).setThemeMode(mode!),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  label: Text(l10n.lightMode),
+                  icon: const Icon(Icons.light_mode),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  label: Text(l10n.darkMode),
+                  icon: const Icon(Icons.dark_mode),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text(l10n.systemMode),
+                  icon: const Icon(Icons.settings_brightness),
+                ),
+              ],
+              selected: {settings.themeMode},
+              onSelectionChanged: (selected) {
+                ref.read(settingsControllerProvider.notifier).setThemeMode(selected.first);
+              },
+            ),
           ),
           const Divider(),
           _SectionHeader(title: l10n.language),

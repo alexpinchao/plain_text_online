@@ -58,7 +58,7 @@ class NotepadApp extends ConsumerWidget {
 
       // Localization
       locale: settings.locale,
-      localizationsDelegates: const [
+      localizationsDelegates: [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

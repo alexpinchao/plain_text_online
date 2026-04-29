@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../domain/entities/note.dart';
@@ -26,18 +27,11 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
     required String content,
   }) async {
     final now = DateTime.now();
-    DateTime createdAt = now;
-    if (id != null) {
-      final current = state.value;
-      if (current != null) {
-        for (final n in current) {
-          if (n.id == id) {
-            createdAt = n.createdAt;
-            break;
-          }
-        }
-      }
-    }
+    final existingNote = id != null
+        ? state.value?.firstWhereOrNull((n) => n.id == id)
+        : null;
+    final createdAt = existingNote?.createdAt ?? now;
+
     final note = Note(
       id: id ?? const Uuid().v4(),
       title: title,

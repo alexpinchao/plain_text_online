@@ -15,6 +15,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   late TextEditingController _titleController;
   late TextEditingController _contentController;
   Timer? _autoSaveTimer;
+  bool _isDisposed = false;
 
   @override
   void initState() {
@@ -33,6 +34,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   }
 
   Future<void> _save() async {
+    if (_isDisposed) return;
     final note = ref.read(selectedNoteProvider);
     final title = _titleController.text;
     final content = _contentController.text;
@@ -48,8 +50,10 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _autoSaveTimer?.cancel();
-    _save(); // Final save on exit
+    _titleController.removeListener(_onTextChanged);
+    _contentController.removeListener(_onTextChanged);
     _titleController.dispose();
     _contentController.dispose();
     super.dispose();

@@ -35,17 +35,13 @@ class EncryptionService {
   String decryptText(String encryptedData) {
     if (_cachedKey == null) throw Exception('EncryptionService not initialized');
 
-    try {
-      final parts = encryptedData.split(':');
-      if (parts.length != 2) throw Exception('Invalid encrypted data format');
+    final parts = encryptedData.split(':');
+    if (parts.length != 2) throw Exception('Invalid encrypted data format');
 
-      final iv = encrypt.IV.fromBase64(parts[0]);
-      final encrypted = encrypt.Encrypted.fromBase64(parts[1]);
+    final iv = encrypt.IV.fromBase64(parts[0]);
+    final encrypted = encrypt.Encrypted.fromBase64(parts[1]);
 
-      final encrypter = encrypt.Encrypter(encrypt.AES(_cachedKey!, mode: encrypt.AESMode.cbc));
-      return encrypter.decrypt(encrypted, iv: iv);
-    } catch (e) {
-      rethrow;
-    }
+    final encrypter = encrypt.Encrypter(encrypt.AES(_cachedKey!, mode: encrypt.AESMode.cbc));
+    return encrypter.decrypt(encrypted, iv: iv);
   }
 }
