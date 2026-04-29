@@ -44,6 +44,9 @@ class _FakeNotesRepository implements NotesRepository {
   Future<void> deleteNote(String id) async {}
 
   @override
+  Future<void> deleteNotes(List<String> ids) async {}
+
+  @override
   Future<List<Note>> getAllNotes() async => [];
 
   @override

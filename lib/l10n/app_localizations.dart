@@ -213,6 +213,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This application stores all your notes locally on your device. Your data is encrypted using AES-256 and is only readable within this app. We do not share your data with any external services or third parties.'**
   String get privacyPolicyContent;
+
+  /// No description provided for @selectNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Select notes'**
+  String get selectNotes;
+
+  /// No description provided for @deleteSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected'**
+  String get deleteSelected;
+
+  /// No description provided for @confirmDeleteMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count} note(s)?'**
+  String confirmDeleteMultiple(Object count);
+
+  /// No description provided for @notesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} note(s) deleted'**
+  String notesDeleted(Object count);
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(Object count);
 }
 
 class _AppLocalizationsDelegate

@@ -5,4 +5,5 @@ abstract class NotesRepository {
   Future<Note?> getNoteById(String id);
   Future<void> saveNote(Note note);
   Future<void> deleteNote(String id);
+  Future<void> deleteNotes(List<String> ids);
 }

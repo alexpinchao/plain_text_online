@@ -17,5 +17,10 @@
   "confirmDelete": "确定要删除这条笔记吗？",
   "cancel": "取消",
   "ok": "确定",
-  "privacyPolicyContent": "此应用程序将所有笔记本地存储在您的设备上。您的数据使用 AES-256 加密，仅可在本应用程序内读取。我们不会与任何外部服务或第三方共享您的数据。"
+  "privacyPolicyContent": "此应用程序将所有笔记本地存储在您的设备上。您的数据使用 AES-256 加密，仅可在本应用程序内读取。我们不会与任何外部服务或第三方共享您的数据。",
+  "selectNotes": "选择笔记",
+  "deleteSelected": "删除选中",
+  "confirmDeleteMultiple": "删除 {count} 条笔记？",
+  "notesDeleted": "已删除 {count} 条笔记",
+  "selectedCount": "已选 {count} 项"
 }

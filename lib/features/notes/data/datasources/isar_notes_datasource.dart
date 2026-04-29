@@ -60,4 +60,13 @@ class IsarNotesDataSource {
       await isar.noteModels.filter().idEqualTo(id).deleteAll();
     });
   }
+
+  Future<void> deleteNotes(List<String> ids) async {
+    final isar = await db;
+    await isar.writeTxn(() async {
+      for (final id in ids) {
+        await isar.noteModels.filter().idEqualTo(id).deleteAll();
+      }
+    });
+  }
 }

@@ -66,4 +66,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyPolicyContent =>
       'Esta aplicación almacena todas tus notas localmente en tu dispositivo. Tus datos están cifrados mediante AES-256 y solo son legibles dentro de esta aplicación. No compartimos tus datos con ningún servicio externo ni terceros.';
+
+  @override
+  String get selectNotes => 'Seleccionar notas';
+
+  @override
+  String get deleteSelected => 'Eliminar seleccionadas';
+
+  @override
+  String confirmDeleteMultiple(Object count) {
+    return '¿Eliminar $count nota(s)?';
+  }
+
+  @override
+  String notesDeleted(Object count) {
+    return '$count nota(s) eliminada(s)';
+  }
+
+  @override
+  String selectedCount(Object count) {
+    return '$count seleccionada(s)';
+  }
 }

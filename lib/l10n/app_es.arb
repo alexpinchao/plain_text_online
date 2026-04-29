@@ -17,5 +17,10 @@
   "confirmDelete": "¿Estás seguro de que quieres eliminar esta nota?",
   "cancel": "Cancelar",
   "ok": "Aceptar",
-  "privacyPolicyContent": "Esta aplicación almacena todas tus notas localmente en tu dispositivo. Tus datos están cifrados mediante AES-256 y solo son legibles dentro de esta aplicación. No compartimos tus datos con ningún servicio externo ni terceros."
+  "privacyPolicyContent": "Esta aplicación almacena todas tus notas localmente en tu dispositivo. Tus datos están cifrados mediante AES-256 y solo son legibles dentro de esta aplicación. No compartimos tus datos con ningún servicio externo ni terceros.",
+  "selectNotes": "Seleccionar notas",
+  "deleteSelected": "Eliminar seleccionadas",
+  "confirmDeleteMultiple": "¿Eliminar {count} nota(s)?",
+  "notesDeleted": "{count} nota(s) eliminada(s)",
+  "selectedCount": "{count} seleccionada(s)"
 }

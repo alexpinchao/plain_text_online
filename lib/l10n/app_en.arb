@@ -20,5 +20,10 @@
   "confirmDelete": "Are you sure you want to delete this note?",
   "cancel": "Cancel",
   "ok": "OK",
-  "privacyPolicyContent": "This application stores all your notes locally on your device. Your data is encrypted using AES-256 and is only readable within this app. We do not share your data with any external services or third parties."
+  "privacyPolicyContent": "This application stores all your notes locally on your device. Your data is encrypted using AES-256 and is only readable within this app. We do not share your data with any external services or third parties.",
+  "selectNotes": "Select notes",
+  "deleteSelected": "Delete selected",
+  "confirmDeleteMultiple": "Delete {count} note(s)?",
+  "notesDeleted": "{count} note(s) deleted",
+  "selectedCount": "{count} selected"
 }

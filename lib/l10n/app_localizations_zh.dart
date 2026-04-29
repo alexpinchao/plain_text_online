@@ -65,4 +65,25 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacyPolicyContent =>
       '此应用程序将所有笔记本地存储在您的设备上。您的数据使用 AES-256 加密，仅可在本应用程序内读取。我们不会与任何外部服务或第三方共享您的数据。';
+
+  @override
+  String get selectNotes => '选择笔记';
+
+  @override
+  String get deleteSelected => '删除选中';
+
+  @override
+  String confirmDeleteMultiple(Object count) {
+    return '删除 $count 条笔记？';
+  }
+
+  @override
+  String notesDeleted(Object count) {
+    return '已删除 $count 条笔记';
+  }
+
+  @override
+  String selectedCount(Object count) {
+    return '已选 $count 项';
+  }
 }

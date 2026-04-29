@@ -56,4 +56,13 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
       state = AsyncValue.error(e, stack);
     }
   }
+
+  Future<void> deleteNotes(List<String> ids) async {
+    try {
+      await _repository.deleteNotes(ids);
+      await loadNotes();
+    } catch (e, stack) {
+      state = AsyncValue.error(e, stack);
+    }
+  }
 }

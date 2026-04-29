@@ -29,7 +29,7 @@ final notesControllerProvider = StateNotifierProvider<NotesController, AsyncValu
   return NotesController(repository);
 });
 
-// Selected Note
+// Selected note (for editing)
 final selectedNoteIdProvider = StateProvider<String?>((ref) => null);
 
 final selectedNoteProvider = Provider<Note?>((ref) {
@@ -38,3 +38,6 @@ final selectedNoteProvider = Provider<Note?>((ref) {
   if (selectedId == null) return null;
   return notes.where((n) => n.id == selectedId).firstOrNull;
 });
+
+// Multi-selection (for batch delete)
+final selectedNoteIdsProvider = StateProvider<Set<String>>((ref) => {});

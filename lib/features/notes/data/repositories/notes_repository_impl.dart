@@ -38,4 +38,9 @@ class NotesRepositoryImpl implements NotesRepository {
   Future<void> deleteNote(String id) async {
     await _dataSource.deleteNote(id);
   }
+
+  @override
+  Future<void> deleteNotes(List<String> ids) async {
+    await _dataSource.deleteNotes(ids);
+  }
 }
