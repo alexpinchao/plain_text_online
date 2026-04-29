@@ -7,6 +7,10 @@ import 'core/di/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'features/notes/presentation/pages/notes_page.dart';
 import 'features/settings/presentation/controllers/settings_controller.dart';
+import 'features/pin/presentation/pages/pin_entry_page.dart';
+
+/// Global key for the navigator so we can push from anywhere.
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +30,7 @@ void main() async {
     }
     return true;
   };
-  
+
   // Initialize services
   final container = ProviderContainer();
   final encryptionService = container.read(encryptionServiceProvider);
@@ -48,9 +52,10 @@ class NotepadApp extends ConsumerWidget {
     final settings = ref.watch(settingsControllerProvider);
 
     return MaterialApp(
+      navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      
+
       // Theme
       themeMode: settings.themeMode,
       theme: AppTheme.light(),
@@ -70,7 +75,69 @@ class NotepadApp extends ConsumerWidget {
         Locale('zh'), // Simplified Chinese
       ],
 
-      home: const NotesPage(),
+      home: const _LockableHome(),
+    );
+  }
+}
+
+/// Root widget that decides whether to show the PIN lock screen
+/// or the main NotesPage, depending on whether a PIN is set and verified.
+class _LockableHome extends ConsumerStatefulWidget {
+  const _LockableHome();
+
+  @override
+  ConsumerState<_LockableHome> createState() => _LockableHomeState();
+}
+
+class _LockableHomeState extends ConsumerState<_LockableHome>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Lock the app when it goes to background
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive) {
+      ref.read(pinControllerProvider.notifier).lock();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pinState = ref.watch(pinControllerProvider);
+    final isPinSetAsync = ref.watch(isPinSetProvider);
+
+    return isPinSetAsync.when(
+      loading: () => const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (error, _) => Scaffold(
+        body: Center(child: Text('${AppLocalizations.of(context)!.errorUnknown}: $error')),
+      ),
+      data: (pinSet) {
+        if (!pinSet) {
+          // No PIN configured — go straight to notes
+          return const NotesPage();
+        }
+
+        if (pinState.isUnlocked) {
+          // PIN set and already verified this session
+          return const NotesPage();
+        }
+
+        // PIN set but not yet entered — show lock screen
+        return const PinEntryPage();
+      },
     );
   }
 }

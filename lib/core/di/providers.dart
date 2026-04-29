@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../security/encryption_service.dart';
+import '../security/pin_service.dart';
 import '../../features/notes/data/datasources/isar_notes_datasource.dart';
 import '../../features/notes/data/repositories/notes_repository_impl.dart';
 import '../../features/notes/domain/repositories/notes_repository.dart';
 import '../../features/notes/presentation/controllers/notes_controller.dart';
 import '../../features/notes/domain/entities/note.dart';
+import '../../features/pin/presentation/controllers/pin_controller.dart';
 
 // Security
 final encryptionServiceProvider = Provider<EncryptionService>((ref) {
@@ -41,3 +43,21 @@ final selectedNoteProvider = Provider<Note?>((ref) {
 
 // Multi-selection (for batch delete)
 final selectedNoteIdsProvider = StateProvider<Set<String>>((ref) => {});
+
+// PIN lock
+final pinServiceProvider = Provider<PinService>((ref) {
+  return PinService();
+});
+
+/// Whether a PIN has been configured.
+/// Invalidated after any set/change/remove operation.
+final isPinSetProvider = FutureProvider<bool>((ref) {
+  final pinService = ref.watch(pinServiceProvider);
+  return pinService.isPinSet();
+});
+
+final pinControllerProvider =
+    StateNotifierProvider<PinController, PinState>((ref) {
+  final pinService = ref.watch(pinServiceProvider);
+  return PinController(pinService);
+});

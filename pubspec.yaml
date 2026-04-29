@@ -45,6 +45,7 @@ dependencies:
   google_fonts: ^6.2.1
   shared_preferences: ^2.5.2
   collection: ^1.19.1
+  crypto: ^3.0.7
 
 dev_dependencies:
   flutter_test:

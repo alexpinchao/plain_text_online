@@ -86,4 +86,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String selectedCount(Object count) {
     return '$count selected';
   }
+
+  @override
+  String get appLock => 'App Lock';
+
+  @override
+  String get setPin => 'Set PIN';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get removePin => 'Remove PIN';
+
+  @override
+  String get pinEnabled => 'PIN lock enabled';
+
+  @override
+  String get pinDisabled => 'PIN lock disabled';
+
+  @override
+  String get pinUnlockTitle => 'Notepad Online';
+
+  @override
+  String get pinEnterPin => 'Enter PIN';
+
+  @override
+  String get pinSetPin => 'Set PIN';
+
+  @override
+  String get pinConfirmPin => 'Confirm PIN';
+
+  @override
+  String get pinEnterCurrentPin => 'Enter current PIN';
+
+  @override
+  String get pinEnterNewPin => 'Enter new PIN';
+
+  @override
+  String get pinConfirmNewPin => 'Confirm new PIN';
+
+  @override
+  String get pinTooManyAttempts => 'Too many attempts';
+
+  @override
+  String get pinMismatch => 'PINs do not match';
+
+  @override
+  String pinRemaining(Object attempts) {
+    return '$attempts attempt(s) remaining';
+  }
+
+  @override
+  String pinLockout(Object seconds) {
+    return 'Try again in $seconds seconds';
+  }
+
+  @override
+  String get pinAppUnlocked => 'App Unlocked';
+
+  @override
+  String get pinLockNow => 'Lock Now';
+
+  @override
+  String get pinCurrentPinIncorrect => 'Current PIN is incorrect';
+
+  @override
+  String get pinSetupTitle => 'Create PIN';
+
+  @override
+  String get pinSetupInstruction => 'Enter a 4-digit PIN';
+
+  @override
+  String get pinSetupConfirmInstruction => 'Re-enter PIN to confirm';
+
+  @override
+  String get pinChangeTitle => 'Change PIN';
+
+  @override
+  String get pinChangeCurrentInstruction => 'Enter current PIN';
+
+  @override
+  String get pinChangeNewInstruction => 'Enter new 4-digit PIN';
+
+  @override
+  String get pinChangeConfirmInstruction => 'Confirm new PIN';
+
+  @override
+  String get pinSetupSuccess => 'PIN set successfully';
+
+  @override
+  String get pinChangeSuccess => 'PIN changed successfully';
+
+  @override
+  String get errorUnknown => 'An unknown error occurred';
 }

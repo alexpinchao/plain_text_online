@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:plain_text_online/l10n/app_localizations.dart';
+import 'package:plain_text_online/features/pin/presentation/pages/pin_entry_page.dart';
+import 'package:plain_text_online/core/di/providers.dart';
 import '../controllers/settings_controller.dart';
 import '../../../privacy/presentation/pages/privacy_page.dart';
 
@@ -11,12 +13,16 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsControllerProvider);
     final l10n = AppLocalizations.of(context)!;
+    final isPinSetAsync = ref.watch(isPinSetProvider);
+    final pinService = ref.read(pinServiceProvider);
+    final pinController = ref.read(pinControllerProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // ── Theme ──
           _SectionHeader(title: l10n.darkMode),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -45,6 +51,8 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const Divider(),
+
+          // ── Language ──
           _SectionHeader(title: l10n.language),
           ListTile(
             title: Text(l10n.english),
@@ -65,6 +73,90 @@ class SettingsPage extends ConsumerWidget {
             onTap: () => ref.read(settingsControllerProvider.notifier).setLocale(const Locale('zh')),
           ),
           const Divider(),
+
+          // ── App Lock ──
+          _SectionHeader(title: l10n.appLock),
+          isPinSetAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            error: (_, __) => ListTile(title: Text(l10n.errorUnknown)),
+            data: (pinEnabled) => Column(
+              children: [
+                SwitchListTile(
+                  title: Text(pinEnabled ? l10n.pinEnabled : l10n.pinDisabled),
+                  subtitle: Text(pinEnabled ? l10n.changePin : l10n.setPin),
+                  value: pinEnabled,
+                  onChanged: (value) async {
+                    if (value) {
+                      // Enable PIN: navigate to setup
+                      pinController.goToSetup();
+                      if (context.mounted) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const PinEntryPage(),
+                          ),
+                        );
+                        // Invalidate so the switch refreshes
+                        ref.invalidate(isPinSetProvider);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.pinSetupSuccess)),
+                          );
+                        }
+                      }
+                    } else {
+                      // Disable PIN: remove immediately
+                      await pinService.removePin();
+                      ref.invalidate(isPinSetProvider);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.pinDisabled)),
+                        );
+                      }
+                    }
+                  },
+                ),
+                if (pinEnabled) ...[
+                  ListTile(
+                    title: Text(l10n.changePin),
+                    leading: const Icon(Icons.lock_reset),
+                    onTap: () async {
+                      pinController.goToChange();
+                      if (context.mounted) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const PinEntryPage(),
+                          ),
+                        );
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.pinChangeSuccess)),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                  ListTile(
+                    title: Text(l10n.removePin),
+                    leading: const Icon(Icons.lock_open, color: Colors.red),
+                    onTap: () async {
+                      await pinService.removePin();
+                      ref.invalidate(isPinSetProvider);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.pinDisabled)),
+                        );
+                      }
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const Divider(),
+
+          // ── Privacy ──
           ListTile(
             title: Text(l10n.privacyPolicy),
             leading: const Icon(Icons.privacy_tip_outlined),

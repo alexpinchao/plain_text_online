@@ -9,10 +9,10 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Bloc de Notas Online';
+  String get appTitle => 'Notepad Online';
 
   @override
-  String get newNote => 'Nueva Nota';
+  String get newNote => 'Nueva nota';
 
   @override
   String get save => 'Guardar';
@@ -24,16 +24,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settings => 'Ajustes';
 
   @override
-  String get privacyPolicy => 'Política de Privacidad';
+  String get privacyPolicy => 'Política de privacidad';
 
   @override
-  String get darkMode => 'Modo Oscuro';
+  String get darkMode => 'Modo oscuro';
 
   @override
-  String get lightMode => 'Modo Claro';
+  String get lightMode => 'Modo claro';
 
   @override
-  String get systemMode => 'Modo del Sistema';
+  String get systemMode => 'Modo del sistema';
 
   @override
   String get language => 'Idioma';
@@ -45,17 +45,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spanish => 'Español';
 
   @override
-  String get chinese => 'Chino Simplificado';
+  String get chinese => 'Chino simplificado';
 
   @override
-  String get noNotes => 'Aún no hay notas. ¡Crea una!';
+  String get noNotes => 'Sin notas aún. ¡Crea una!';
 
   @override
   String get untitled => 'Sin título';
 
   @override
-  String get confirmDelete =>
-      '¿Estás seguro de que quieres eliminar esta nota?';
+  String get confirmDelete => '¿Seguro que quieres eliminar esta nota?';
 
   @override
   String get cancel => 'Cancelar';
@@ -65,7 +64,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyPolicyContent =>
-      'Esta aplicación almacena todas tus notas localmente en tu dispositivo. Tus datos están cifrados mediante AES-256 y solo son legibles dentro de esta aplicación. No compartimos tus datos con ningún servicio externo ni terceros.';
+      'Esta aplicación almacena todas sus notas localmente en su dispositivo. Sus datos están encriptados usando AES-256 y solo se pueden leer dentro de esta aplicación. No compartimos sus datos con servicios externos o terceros.';
 
   @override
   String get selectNotes => 'Seleccionar notas';
@@ -80,11 +79,106 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String notesDeleted(Object count) {
-    return '$count nota(s) eliminada(s)';
+    return '$count nota(s) eliminadas';
   }
 
   @override
   String selectedCount(Object count) {
-    return '$count seleccionada(s)';
+    return '$count seleccionadas';
   }
+
+  @override
+  String get appLock => 'Bloqueo de app';
+
+  @override
+  String get setPin => 'Establecer PIN';
+
+  @override
+  String get changePin => 'Cambiar PIN';
+
+  @override
+  String get removePin => 'Eliminar PIN';
+
+  @override
+  String get pinEnabled => 'Bloqueo PIN activado';
+
+  @override
+  String get pinDisabled => 'Bloqueo PIN desactivado';
+
+  @override
+  String get pinUnlockTitle => 'Notepad Online';
+
+  @override
+  String get pinEnterPin => 'Ingrese PIN';
+
+  @override
+  String get pinSetPin => 'Establecer PIN';
+
+  @override
+  String get pinConfirmPin => 'Confirmar PIN';
+
+  @override
+  String get pinEnterCurrentPin => 'Ingrese PIN actual';
+
+  @override
+  String get pinEnterNewPin => 'Ingrese nuevo PIN';
+
+  @override
+  String get pinConfirmNewPin => 'Confirmar nuevo PIN';
+
+  @override
+  String get pinTooManyAttempts => 'Demasiados intentos';
+
+  @override
+  String get pinMismatch => 'Los PIN no coinciden';
+
+  @override
+  String pinRemaining(Object attempts) {
+    return '$attempts intento(s) restante(s)';
+  }
+
+  @override
+  String pinLockout(Object seconds) {
+    return 'Intente de nuevo en $seconds segundos';
+  }
+
+  @override
+  String get pinAppUnlocked => 'App desbloqueada';
+
+  @override
+  String get pinLockNow => 'Bloquear ahora';
+
+  @override
+  String get pinCurrentPinIncorrect => 'El PIN actual es incorrecto';
+
+  @override
+  String get pinSetupTitle => 'Crear PIN';
+
+  @override
+  String get pinSetupInstruction => 'Ingrese un PIN de 4 dígitos';
+
+  @override
+  String get pinSetupConfirmInstruction =>
+      'Vuelva a ingresar el PIN para confirmar';
+
+  @override
+  String get pinChangeTitle => 'Cambiar PIN';
+
+  @override
+  String get pinChangeCurrentInstruction => 'Ingrese el PIN actual';
+
+  @override
+  String get pinChangeNewInstruction => 'Ingrese un nuevo PIN de 4 dígitos';
+
+  @override
+  String get pinChangeConfirmInstruction => 'Confirme el nuevo PIN';
+
+  @override
+  String get pinSetupSuccess => 'PIN establecido correctamente';
+
+  @override
+  String get pinChangeSuccess => 'PIN cambiado correctamente';
+
+  @override
+  String get errorUnknown => 'Ocurrió un error desconocido';
 }
