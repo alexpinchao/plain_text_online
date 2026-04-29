@@ -41,17 +41,17 @@ void main() {
 
 class _FakeNotesRepository implements NotesRepository {
   @override
-  Future<void> deleteNote(String id) async {}
+  Future<void> deleteNote(String id, {String vaultId = ''}) async {}
 
   @override
-  Future<void> deleteNotes(List<String> ids) async {}
+  Future<void> deleteNotes(List<String> ids, {String vaultId = ''}) async {}
 
   @override
-  Future<List<Note>> getAllNotes() async => [];
+  Future<List<Note>> getAllNotes({String vaultId = ''}) async => [];
 
   @override
-  Future<Note?> getNoteById(String id) async => null;
+  Future<Note?> getNoteById(String id, {String vaultId = ''}) async => null;
 
   @override
-  Future<void> saveNote(Note note) async {}
+  Future<void> saveNote(Note note, {String vaultId = ''}) async {}
 }

@@ -11,8 +11,8 @@ class NotesRepositoryImpl implements NotesRepository {
   NotesRepositoryImpl(this._dataSource, this._encryptionService);
 
   @override
-  Future<List<Note>> getAllNotes() async {
-    final models = await _dataSource.getAllNotes();
+  Future<List<Note>> getAllNotes({String vaultId = ''}) async {
+    final models = await _dataSource.getAllNotes(vaultId: vaultId);
     return models.map((model) {
       final decrypted = _encryptionService.decryptText(model.encryptedContent);
       return model.toEntity(decrypted);
@@ -20,27 +20,27 @@ class NotesRepositoryImpl implements NotesRepository {
   }
 
   @override
-  Future<Note?> getNoteById(String id) async {
-    final model = await _dataSource.getNoteById(id);
+  Future<Note?> getNoteById(String id, {String vaultId = ''}) async {
+    final model = await _dataSource.getNoteById(id, vaultId: vaultId);
     if (model == null) return null;
     final decrypted = _encryptionService.decryptText(model.encryptedContent);
     return model.toEntity(decrypted);
   }
 
   @override
-  Future<void> saveNote(Note note) async {
+  Future<void> saveNote(Note note, {String vaultId = ''}) async {
     final encrypted = _encryptionService.encryptText(note.content);
-    final model = NoteModel.fromEntity(note, encrypted);
+    final model = NoteModel.fromEntity(note, encrypted, vaultId: vaultId);
     await _dataSource.saveNote(model);
   }
 
   @override
-  Future<void> deleteNote(String id) async {
-    await _dataSource.deleteNote(id);
+  Future<void> deleteNote(String id, {String vaultId = ''}) async {
+    await _dataSource.deleteNote(id, vaultId: vaultId);
   }
 
   @override
-  Future<void> deleteNotes(List<String> ids) async {
-    await _dataSource.deleteNotes(ids);
+  Future<void> deleteNotes(List<String> ids, {String vaultId = ''}) async {
+    await _dataSource.deleteNotes(ids, vaultId: vaultId);
   }
 }

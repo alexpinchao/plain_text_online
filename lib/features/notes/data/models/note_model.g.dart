@@ -41,6 +41,11 @@ const NoteModelSchema = CollectionSchema(
       id: 4,
       name: r'updatedAt',
       type: IsarType.dateTime,
+    ),
+    r'vaultId': PropertySchema(
+      id: 5,
+      name: r'vaultId',
+      type: IsarType.string,
     )
   },
   estimateSize: _noteModelEstimateSize,
@@ -57,6 +62,19 @@ const NoteModelSchema = CollectionSchema(
       properties: [
         IndexPropertySchema(
           name: r'id',
+          type: IndexType.hash,
+          caseSensitive: true,
+        )
+      ],
+    ),
+    r'vaultId': IndexSchema(
+      id: -1162152712452118160,
+      name: r'vaultId',
+      unique: false,
+      replace: false,
+      properties: [
+        IndexPropertySchema(
+          name: r'vaultId',
           type: IndexType.hash,
           caseSensitive: true,
         )
@@ -80,6 +98,7 @@ int _noteModelEstimateSize(
   bytesCount += 3 + object.encryptedContent.length * 3;
   bytesCount += 3 + object.id.length * 3;
   bytesCount += 3 + object.title.length * 3;
+  bytesCount += 3 + object.vaultId.length * 3;
   return bytesCount;
 }
 
@@ -94,6 +113,7 @@ void _noteModelSerialize(
   writer.writeString(offsets[2], object.id);
   writer.writeString(offsets[3], object.title);
   writer.writeDateTime(offsets[4], object.updatedAt);
+  writer.writeString(offsets[5], object.vaultId);
 }
 
 NoteModel _noteModelDeserialize(
@@ -109,6 +129,7 @@ NoteModel _noteModelDeserialize(
   object.isarId = id;
   object.title = reader.readString(offsets[3]);
   object.updatedAt = reader.readDateTime(offsets[4]);
+  object.vaultId = reader.readString(offsets[5]);
   return object;
 }
 
@@ -129,6 +150,8 @@ P _noteModelDeserializeProp<P>(
       return (reader.readString(offset)) as P;
     case 4:
       return (reader.readDateTime(offset)) as P;
+    case 5:
+      return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
   }
@@ -318,6 +341,51 @@ extension NoteModelQueryWhere
               indexName: r'id',
               lower: [],
               upper: [id],
+              includeUpper: false,
+            ));
+      }
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterWhereClause> vaultIdEqualTo(
+      String vaultId) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(IndexWhereClause.equalTo(
+        indexName: r'vaultId',
+        value: [vaultId],
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterWhereClause> vaultIdNotEqualTo(
+      String vaultId) {
+    return QueryBuilder.apply(this, (query) {
+      if (query.whereSort == Sort.asc) {
+        return query
+            .addWhereClause(IndexWhereClause.between(
+              indexName: r'vaultId',
+              lower: [],
+              upper: [vaultId],
+              includeUpper: false,
+            ))
+            .addWhereClause(IndexWhereClause.between(
+              indexName: r'vaultId',
+              lower: [vaultId],
+              includeLower: false,
+              upper: [],
+            ));
+      } else {
+        return query
+            .addWhereClause(IndexWhereClause.between(
+              indexName: r'vaultId',
+              lower: [vaultId],
+              includeLower: false,
+              upper: [],
+            ))
+            .addWhereClause(IndexWhereClause.between(
+              indexName: r'vaultId',
+              lower: [],
+              upper: [vaultId],
               includeUpper: false,
             ));
       }
@@ -883,6 +951,137 @@ extension NoteModelQueryFilter
       ));
     });
   }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdEqualTo(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        include: include,
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.lessThan(
+        include: include,
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.between(
+        property: r'vaultId',
+        lower: lower,
+        includeLower: includeLower,
+        upper: upper,
+        includeUpper: includeUpper,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.startsWith(
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.endsWith(
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdContains(
+      String value,
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.contains(
+        property: r'vaultId',
+        value: value,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdMatches(
+      String pattern,
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.matches(
+        property: r'vaultId',
+        wildcard: pattern,
+        caseSensitive: caseSensitive,
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition> vaultIdIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.equalTo(
+        property: r'vaultId',
+        value: '',
+      ));
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterFilterCondition>
+      vaultIdIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(FilterCondition.greaterThan(
+        property: r'vaultId',
+        value: '',
+      ));
+    });
+  }
 }
 
 extension NoteModelQueryObject
@@ -950,6 +1149,18 @@ extension NoteModelQuerySortBy on QueryBuilder<NoteModel, NoteModel, QSortBy> {
   QueryBuilder<NoteModel, NoteModel, QAfterSortBy> sortByUpdatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'updatedAt', Sort.desc);
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterSortBy> sortByVaultId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'vaultId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterSortBy> sortByVaultIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'vaultId', Sort.desc);
     });
   }
 }
@@ -1028,6 +1239,18 @@ extension NoteModelQuerySortThenBy
       return query.addSortBy(r'updatedAt', Sort.desc);
     });
   }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterSortBy> thenByVaultId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'vaultId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QAfterSortBy> thenByVaultIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'vaultId', Sort.desc);
+    });
+  }
 }
 
 extension NoteModelQueryWhereDistinct
@@ -1063,6 +1286,13 @@ extension NoteModelQueryWhereDistinct
   QueryBuilder<NoteModel, NoteModel, QDistinct> distinctByUpdatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'updatedAt');
+    });
+  }
+
+  QueryBuilder<NoteModel, NoteModel, QDistinct> distinctByVaultId(
+      {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'vaultId', caseSensitive: caseSensitive);
     });
   }
 }
@@ -1102,6 +1332,12 @@ extension NoteModelQueryProperty
   QueryBuilder<NoteModel, DateTime, QQueryOperations> updatedAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'updatedAt');
+    });
+  }
+
+  QueryBuilder<NoteModel, String, QQueryOperations> vaultIdProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'vaultId');
     });
   }
 }

@@ -14,6 +14,7 @@ class SettingsPage extends ConsumerWidget {
     final settings = ref.watch(settingsControllerProvider);
     final l10n = AppLocalizations.of(context)!;
     final isPinSetAsync = ref.watch(isPinSetProvider);
+    final isShadowPinSetAsync = ref.watch(isShadowPinSetProvider);
     final pinService = ref.read(pinServiceProvider);
     final pinController = ref.read(pinControllerProvider.notifier);
 
@@ -146,6 +147,87 @@ class SettingsPage extends ConsumerWidget {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(l10n.pinDisabled)),
+                        );
+                      }
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const Divider(),
+
+          // ── Shadow Vault ──
+          _SectionHeader(title: l10n.shadowVault),
+          isShadowPinSetAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            error: (_, __) => ListTile(title: Text(l10n.errorUnknown)),
+            data: (shadowEnabled) => Column(
+              children: [
+                SwitchListTile(
+                  title: Text(shadowEnabled ? l10n.shadowVaultEnabled : l10n.shadowVaultDisabled),
+                  subtitle: Text(shadowEnabled ? l10n.changePin : l10n.enableShadowVault),
+                  value: shadowEnabled,
+                  onChanged: (value) async {
+                    if (value) {
+                      // Enable Shadow Vault: navigate to setup (shadow mode)
+                      pinController.goToSetup();
+                      if (context.mounted) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const PinEntryPage(isShadowPin: true),
+                          ),
+                        );
+                        ref.invalidate(isShadowPinSetProvider);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.shadowVaultSetupSuccess)),
+                          );
+                        }
+                      }
+                    } else {
+                      // Disable Shadow Vault
+                      await pinController.removeShadowPin();
+                      ref.invalidate(isShadowPinSetProvider);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.shadowVaultRemoved)),
+                        );
+                      }
+                    }
+                  },
+                ),
+                if (shadowEnabled) ...[
+                  ListTile(
+                    title: Text(l10n.changePin),
+                    leading: const Icon(Icons.lock_reset),
+                    onTap: () async {
+                      pinController.goToChange();
+                      if (context.mounted) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const PinEntryPage(isShadowPin: true),
+                          ),
+                        );
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.shadowVaultChangeSuccess)),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                  ListTile(
+                    title: Text(l10n.disableShadowVault),
+                    leading: const Icon(Icons.lock_open, color: Colors.red),
+                    onTap: () async {
+                      await pinController.removeShadowPin();
+                      ref.invalidate(isShadowPinSetProvider);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.shadowVaultRemoved)),
                         );
                       }
                     },

@@ -6,11 +6,16 @@ import '../pages/note_editor_page.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 
 class NotesPage extends ConsumerWidget {
-  const NotesPage({super.key});
+  /// When true, this page shows notes scoped to the shadow vault.
+  final bool isShadowVault;
+
+  const NotesPage({super.key, this.isShadowVault = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notesAsync = ref.watch(notesControllerProvider);
+    final notesAsync = ref.watch(
+      isShadowVault ? shadowNotesControllerProvider : notesControllerProvider,
+    );
     final selectedIds = ref.watch(selectedNoteIdsProvider);
     final l10n = AppLocalizations.of(context)!;
     final isSelectMode = selectedIds.isNotEmpty;
@@ -52,7 +57,10 @@ class NotesPage extends ConsumerWidget {
                         ),
                       );
                       if (confirmed == true && selectedIds.isNotEmpty) {
-                        ref.read(notesControllerProvider.notifier).deleteNotes(selectedIds.toList());
+                        final controller = isShadowVault
+                            ? ref.read(shadowNotesControllerProvider.notifier)
+                            : ref.read(notesControllerProvider.notifier);
+                        controller.deleteNotes(selectedIds.toList());
                         ref.read(selectedNoteIdsProvider.notifier).state = {};
                       }
                     },
@@ -126,7 +134,7 @@ class NotesPage extends ConsumerWidget {
                       ref.read(selectedNoteIdProvider.notifier).state = note.id;
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => const NoteEditorPage()),
+                        MaterialPageRoute(builder: (_) => NoteEditorPage(isShadowVault: isShadowVault)),
                       );
                     }
                   },
@@ -151,7 +159,7 @@ class NotesPage extends ConsumerWidget {
                 ref.read(selectedNoteIdProvider.notifier).state = null;
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const NoteEditorPage()),
+                  MaterialPageRoute(builder: (_) => NoteEditorPage(isShadowVault: isShadowVault)),
                 );
               },
               child: const Icon(Icons.add),

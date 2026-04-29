@@ -12,7 +12,10 @@ class NoteModel {
 
   late String title;
   late String encryptedContent; // Stored encrypted
-  
+
+  @Index()
+  late String vaultId; // '' = main space, 'shadow' = shadow vault
+
   late DateTime createdAt;
   late DateTime updatedAt;
 
@@ -26,11 +29,12 @@ class NoteModel {
     );
   }
 
-  static NoteModel fromEntity(Note note, String encryptedContent) {
+  static NoteModel fromEntity(Note note, String encryptedContent, {String vaultId = ''}) {
     return NoteModel()
       ..id = note.id
       ..title = note.title
       ..encryptedContent = encryptedContent
+      ..vaultId = vaultId
       ..createdAt = note.createdAt
       ..updatedAt = note.updatedAt;
   }

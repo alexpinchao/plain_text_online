@@ -6,15 +6,18 @@ import '../../domain/repositories/notes_repository.dart';
 
 class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
   final NotesRepository _repository;
+  final String _vaultId;
 
-  NotesController(this._repository) : super(const AsyncValue.loading()) {
+  NotesController(this._repository, {String vaultId = ''})
+      : _vaultId = vaultId,
+        super(const AsyncValue.loading()) {
     loadNotes();
   }
 
   Future<void> loadNotes() async {
     state = const AsyncValue.loading();
     try {
-      final notes = await _repository.getAllNotes();
+      final notes = await _repository.getAllNotes(vaultId: _vaultId);
       state = AsyncValue.data(notes);
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
@@ -41,7 +44,7 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
     );
 
     try {
-      await _repository.saveNote(note);
+      await _repository.saveNote(note, vaultId: _vaultId);
       await loadNotes();
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
@@ -50,7 +53,7 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
 
   Future<void> deleteNote(String id) async {
     try {
-      await _repository.deleteNote(id);
+      await _repository.deleteNote(id, vaultId: _vaultId);
       await loadNotes();
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
@@ -59,7 +62,7 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
 
   Future<void> deleteNotes(List<String> ids) async {
     try {
-      await _repository.deleteNotes(ids);
+      await _repository.deleteNotes(ids, vaultId: _vaultId);
       await loadNotes();
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);

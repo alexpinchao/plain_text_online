@@ -26,9 +26,17 @@ final notesRepositoryProvider = Provider<NotesRepository>((ref) {
 });
 
 // Controllers
-final notesControllerProvider = StateNotifierProvider<NotesController, AsyncValue<List<Note>>>((ref) {
+final notesControllerProvider =
+    StateNotifierProvider<NotesController, AsyncValue<List<Note>>>((ref) {
   final repository = ref.watch(notesRepositoryProvider);
   return NotesController(repository);
+});
+
+/// Shadow vault notes controller — loads/stores notes with vaultId='shadow'.
+final shadowNotesControllerProvider =
+    StateNotifierProvider<NotesController, AsyncValue<List<Note>>>((ref) {
+  final repository = ref.watch(notesRepositoryProvider);
+  return NotesController(repository, vaultId: 'shadow');
 });
 
 // Selected note (for editing)
@@ -36,6 +44,14 @@ final selectedNoteIdProvider = StateProvider<String?>((ref) => null);
 
 final selectedNoteProvider = Provider<Note?>((ref) {
   final notes = ref.watch(notesControllerProvider).value ?? [];
+  final selectedId = ref.watch(selectedNoteIdProvider);
+  if (selectedId == null) return null;
+  return notes.where((n) => n.id == selectedId).firstOrNull;
+});
+
+/// Shadow vault selected note provider.
+final shadowSelectedNoteProvider = Provider<Note?>((ref) {
+  final notes = ref.watch(shadowNotesControllerProvider).value ?? [];
   final selectedId = ref.watch(selectedNoteIdProvider);
   if (selectedId == null) return null;
   return notes.where((n) => n.id == selectedId).firstOrNull;
@@ -54,6 +70,12 @@ final pinServiceProvider = Provider<PinService>((ref) {
 final isPinSetProvider = FutureProvider<bool>((ref) {
   final pinService = ref.watch(pinServiceProvider);
   return pinService.isPinSet();
+});
+
+/// Whether a Shadow PIN has been configured.
+final isShadowPinSetProvider = FutureProvider<bool>((ref) {
+  final pinService = ref.watch(pinServiceProvider);
+  return pinService.isPinSet(space: PinSpace.shadow);
 });
 
 final pinControllerProvider =

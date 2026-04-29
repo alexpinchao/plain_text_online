@@ -33,20 +33,29 @@ class IsarNotesDataSource {
     }
   }
 
-  Future<List<NoteModel>> getAllNotes() async {
+  Future<List<NoteModel>> getAllNotes({String vaultId = ''}) async {
     final isar = await db;
-    return isar.noteModels.where().sortByUpdatedAtDesc().findAll();
+    return isar.noteModels
+        .where()
+        .vaultIdEqualTo(vaultId)
+        .sortByUpdatedAtDesc()
+        .findAll();
   }
 
-  Future<NoteModel?> getNoteById(String id) async {
+  Future<NoteModel?> getNoteById(String id, {String vaultId = ''}) async {
     final isar = await db;
-    return isar.noteModels.filter().idEqualTo(id).findFirst();
+    return isar.noteModels
+        .filter()
+        .vaultIdEqualTo(vaultId)
+        .idEqualTo(id)
+        .findFirst();
   }
 
   Future<void> saveNote(NoteModel model) async {
     final isar = await db;
     await isar.writeTxn(() async {
-      final existing = await isar.noteModels.filter().idEqualTo(model.id).findFirst();
+      final existing =
+          await isar.noteModels.filter().idEqualTo(model.id).findFirst();
       if (existing != null) {
         model.isarId = existing.isarId;
       }
@@ -54,18 +63,26 @@ class IsarNotesDataSource {
     });
   }
 
-  Future<void> deleteNote(String id) async {
+  Future<void> deleteNote(String id, {String vaultId = ''}) async {
     final isar = await db;
     await isar.writeTxn(() async {
-      await isar.noteModels.filter().idEqualTo(id).deleteAll();
+      await isar.noteModels
+          .filter()
+          .vaultIdEqualTo(vaultId)
+          .idEqualTo(id)
+          .deleteAll();
     });
   }
 
-  Future<void> deleteNotes(List<String> ids) async {
+  Future<void> deleteNotes(List<String> ids, {String vaultId = ''}) async {
     final isar = await db;
     await isar.writeTxn(() async {
       for (final id in ids) {
-        await isar.noteModels.filter().idEqualTo(id).deleteAll();
+        await isar.noteModels
+            .filter()
+            .vaultIdEqualTo(vaultId)
+            .idEqualTo(id)
+            .deleteAll();
       }
     });
   }

@@ -9,31 +9,19 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Notepad Online';
-
-  @override
-  String get newNote => 'New Note';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get delete => 'Delete';
+  String get appTitle => 'Notepad';
 
   @override
   String get settings => 'Settings';
 
   @override
-  String get privacyPolicy => 'Privacy Policy';
-
-  @override
   String get darkMode => 'Dark Mode';
 
   @override
-  String get lightMode => 'Light Mode';
+  String get lightMode => 'Light';
 
   @override
-  String get systemMode => 'System Mode';
+  String get systemMode => 'System';
 
   @override
   String get language => 'Language';
@@ -45,41 +33,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spanish => 'Spanish';
 
   @override
-  String get chinese => 'Simplified Chinese';
+  String get chinese => 'Chinese';
 
   @override
-  String get noNotes => 'No notes yet. Create one!';
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get noNotes => 'No notes yet';
 
   @override
   String get untitled => 'Untitled';
 
   @override
-  String get confirmDelete => 'Are you sure you want to delete this note?';
-
-  @override
   String get cancel => 'Cancel';
 
   @override
-  String get ok => 'OK';
+  String get delete => 'Delete';
 
   @override
-  String get privacyPolicyContent =>
-      'This application stores all your notes locally on your device. Your data is encrypted using AES-256 and is only readable within this app. We do not share your data with any external services or third parties.';
+  String get save => 'Save';
 
   @override
-  String get selectNotes => 'Select notes';
+  String get confirmDelete => 'Delete note?';
 
   @override
-  String get deleteSelected => 'Delete selected';
+  String get confirmDeleteMessage =>
+      'Are you sure you want to delete this note?';
 
   @override
   String confirmDeleteMultiple(Object count) {
-    return 'Delete $count note(s)?';
-  }
-
-  @override
-  String notesDeleted(Object count) {
-    return '$count note(s) deleted';
+    return 'Delete $count notes?';
   }
 
   @override
@@ -88,10 +71,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get noteEditorTitle => 'Note';
+
+  @override
   String get appLock => 'App Lock';
 
   @override
-  String get setPin => 'Set PIN';
+  String get pinEnabled => 'PIN enabled';
+
+  @override
+  String get pinDisabled => 'PIN removed';
+
+  @override
+  String get setPin => 'Set a PIN';
 
   @override
   String get changePin => 'Change PIN';
@@ -100,84 +92,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String get removePin => 'Remove PIN';
 
   @override
-  String get pinEnabled => 'PIN lock enabled';
-
-  @override
-  String get pinDisabled => 'PIN lock disabled';
-
-  @override
-  String get pinUnlockTitle => 'Notepad Online';
-
-  @override
-  String get pinEnterPin => 'Enter PIN';
-
-  @override
-  String get pinSetPin => 'Set PIN';
-
-  @override
-  String get pinConfirmPin => 'Confirm PIN';
-
-  @override
-  String get pinEnterCurrentPin => 'Enter current PIN';
-
-  @override
-  String get pinEnterNewPin => 'Enter new PIN';
-
-  @override
-  String get pinConfirmNewPin => 'Confirm new PIN';
-
-  @override
-  String get pinTooManyAttempts => 'Too many attempts';
-
-  @override
-  String get pinMismatch => 'PINs do not match';
-
-  @override
-  String pinRemaining(Object attempts) {
-    return '$attempts attempt(s) remaining';
-  }
-
-  @override
-  String pinLockout(Object seconds) {
-    return 'Try again in $seconds seconds';
-  }
-
-  @override
-  String get pinAppUnlocked => 'App Unlocked';
-
-  @override
-  String get pinLockNow => 'Lock Now';
-
-  @override
-  String get pinCurrentPinIncorrect => 'Current PIN is incorrect';
-
-  @override
-  String get pinSetupTitle => 'Create PIN';
-
-  @override
-  String get pinSetupInstruction => 'Enter a 4-digit PIN';
-
-  @override
-  String get pinSetupConfirmInstruction => 'Re-enter PIN to confirm';
-
-  @override
-  String get pinChangeTitle => 'Change PIN';
-
-  @override
-  String get pinChangeCurrentInstruction => 'Enter current PIN';
-
-  @override
-  String get pinChangeNewInstruction => 'Enter new 4-digit PIN';
-
-  @override
-  String get pinChangeConfirmInstruction => 'Confirm new PIN';
-
-  @override
   String get pinSetupSuccess => 'PIN set successfully';
 
   @override
   String get pinChangeSuccess => 'PIN changed successfully';
 
   @override
-  String get errorUnknown => 'An unknown error occurred';
+  String get pinUnlockTitle => 'Notepad';
+
+  @override
+  String get pinSetupTitle => 'Set PIN';
+
+  @override
+  String get pinChangeTitle => 'Change PIN';
+
+  @override
+  String get pinEnterPin => 'Enter your PIN';
+
+  @override
+  String get pinSetupInstruction => 'Enter a 4-digit PIN';
+
+  @override
+  String get pinSetupConfirmInstruction => 'Confirm your PIN';
+
+  @override
+  String get pinChangeCurrentInstruction => 'Enter current PIN';
+
+  @override
+  String get pinChangeNewInstruction => 'Enter new PIN';
+
+  @override
+  String get pinChangeConfirmInstruction => 'Confirm new PIN';
+
+  @override
+  String get pinMismatch => 'PINs do not match';
+
+  @override
+  String get pinAppUnlocked => 'App unlocked';
+
+  @override
+  String get pinLockNow => 'Lock now';
+
+  @override
+  String get pinCurrentPinIncorrect => 'Current PIN is incorrect';
+
+  @override
+  String pinRemaining(Object attempts) {
+    return '$attempts attempts remaining';
+  }
+
+  @override
+  String pinLockout(Object seconds) {
+    return 'Locked out. Try again in ${seconds}s';
+  }
+
+  @override
+  String get newNote => 'New note';
+
+  @override
+  String get privacyPolicyContent =>
+      'This application stores all your notes locally on your device. Your data is encrypted using AES-256 and can only be read within this application. We do not share your data with external services or third parties.';
+
+  @override
+  String get errorUnknown => 'Something went wrong';
+
+  @override
+  String get shadowVault => 'Shadow Vault';
+
+  @override
+  String get shadowVaultEnabled => 'Shadow Vault enabled';
+
+  @override
+  String get shadowVaultDisabled => 'Shadow Vault disabled';
+
+  @override
+  String get shadowVaultSetupSuccess => 'Shadow Vault PIN set successfully';
+
+  @override
+  String get shadowVaultChangeSuccess =>
+      'Shadow Vault PIN changed successfully';
+
+  @override
+  String get shadowVaultRemoved => 'Shadow Vault removed';
+
+  @override
+  String get enableShadowVault => 'Enable Shadow Vault';
+
+  @override
+  String get disableShadowVault => 'Remove Shadow Vault';
+
+  @override
+  String get shadowVaultPinTitle => 'Shadow Vault';
+
+  @override
+  String get shadowVaultPinEnter => 'Enter Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinSetupTitle => 'Set Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinSetupInstruction =>
+      'Enter a 4-digit PIN for the Shadow Vault';
+
+  @override
+  String get shadowVaultPinConfirmInstruction => 'Confirm Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinChangeTitle => 'Change Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinChangeCurrentInstruction =>
+      'Enter current Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinChangeNewInstruction => 'Enter new Shadow Vault PIN';
+
+  @override
+  String get shadowVaultPinChangeConfirmInstruction =>
+      'Confirm new Shadow Vault PIN';
 }

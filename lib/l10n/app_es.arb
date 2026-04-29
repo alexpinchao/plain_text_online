@@ -55,5 +55,22 @@
   "pinChangeConfirmInstruction": "Confirme el nuevo PIN",
   "pinSetupSuccess": "PIN establecido correctamente",
   "pinChangeSuccess": "PIN cambiado correctamente",
-  "errorUnknown": "Ocurrió un error desconocido"
+  "errorUnknown": "Ocurrió un error desconocido",
+  "shadowVault": "Bóveda Oculta",
+  "shadowVaultEnabled": "Bóveda Oculta activada",
+  "shadowVaultDisabled": "Bóveda Oculta desactivada",
+  "shadowVaultSetupSuccess": "PIN de Bóveda Oculta establecido correctamente",
+  "shadowVaultChangeSuccess": "PIN de Bóveda Oculta cambiado correctamente",
+  "shadowVaultRemoved": "Bóveda Oculta eliminada",
+  "enableShadowVault": "Activar Bóveda Oculta",
+  "disableShadowVault": "Eliminar Bóveda Oculta",
+  "shadowVaultPinTitle": "Bóveda Oculta",
+  "shadowVaultPinEnter": "Ingrese PIN de Bóveda Oculta",
+  "shadowVaultPinSetupTitle": "Establecer PIN de Bóveda Oculta",
+  "shadowVaultPinSetupInstruction": "Ingrese un PIN de 4 dígitos para la Bóveda Oculta",
+  "shadowVaultPinConfirmInstruction": "Confirme el PIN de Bóveda Oculta",
+  "shadowVaultPinChangeTitle": "Cambiar PIN de Bóveda Oculta",
+  "shadowVaultPinChangeCurrentInstruction": "Ingrese el PIN actual de Bóveda Oculta",
+  "shadowVaultPinChangeNewInstruction": "Ingrese un nuevo PIN de Bóveda Oculta",
+  "shadowVaultPinChangeConfirmInstruction": "Confirme el nuevo PIN de Bóveda Oculta"
 }

@@ -5,7 +5,9 @@ import 'dart:async';
 import '../../../../core/di/providers.dart';
 
 class NoteEditorPage extends ConsumerStatefulWidget {
-  const NoteEditorPage({super.key});
+  final bool isShadowVault;
+
+  const NoteEditorPage({super.key, this.isShadowVault = false});
 
   @override
   ConsumerState<NoteEditorPage> createState() => _NoteEditorPageState();
@@ -20,7 +22,9 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   @override
   void initState() {
     super.initState();
-    final note = ref.read(selectedNoteProvider);
+    final note = widget.isShadowVault
+        ? ref.read(shadowSelectedNoteProvider)
+        : ref.read(selectedNoteProvider);
     _titleController = TextEditingController(text: note?.title ?? '');
     _contentController = TextEditingController(text: note?.content ?? '');
 
@@ -35,13 +39,18 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
 
   Future<void> _save() async {
     if (_isDisposed) return;
-    final note = ref.read(selectedNoteProvider);
+    final note = widget.isShadowVault
+        ? ref.read(shadowSelectedNoteProvider)
+        : ref.read(selectedNoteProvider);
     final title = _titleController.text;
     final content = _contentController.text;
 
     if (title.isEmpty && content.isEmpty) return;
 
-    await ref.read(notesControllerProvider.notifier).saveNote(
+    final controller = widget.isShadowVault
+        ? ref.read(shadowNotesControllerProvider.notifier)
+        : ref.read(notesControllerProvider.notifier);
+    await controller.saveNote(
       id: note?.id,
       title: title,
       content: content,
@@ -62,7 +71,9 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final note = ref.watch(selectedNoteProvider);
+    final note = widget.isShadowVault
+        ? ref.watch(shadowSelectedNoteProvider)
+        : ref.watch(selectedNoteProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -127,7 +138,10 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
     if (confirmed == true) {
       final noteId = ref.read(selectedNoteIdProvider);
       if (noteId != null) {
-        await ref.read(notesControllerProvider.notifier).deleteNote(noteId);
+        final controller = widget.isShadowVault
+            ? ref.read(shadowNotesControllerProvider.notifier)
+            : ref.read(notesControllerProvider.notifier);
+        await controller.deleteNote(noteId);
         if (!context.mounted) return;
         Navigator.pop(context);
       }

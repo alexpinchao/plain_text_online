@@ -6,8 +6,9 @@ import 'package:plain_text_online/l10n/app_localizations.dart';
 import 'core/di/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'features/notes/presentation/pages/notes_page.dart';
-import 'features/settings/presentation/controllers/settings_controller.dart';
 import 'features/pin/presentation/pages/pin_entry_page.dart';
+import 'features/settings/presentation/controllers/settings_controller.dart';
+import 'core/security/pin_service.dart';
 
 /// Global key for the navigator so we can push from anywhere.
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -126,16 +127,16 @@ class _LockableHomeState extends ConsumerState<_LockableHome>
       ),
       data: (pinSet) {
         if (!pinSet) {
-          // No PIN configured — go straight to notes
           return const NotesPage();
         }
 
         if (pinState.isUnlocked) {
-          // PIN set and already verified this session
+          if (pinState.activeSpace == PinSpace.shadow) {
+            return const NotesPage(isShadowVault: true);
+          }
           return const NotesPage();
         }
 
-        // PIN set but not yet entered — show lock screen
         return const PinEntryPage();
       },
     );

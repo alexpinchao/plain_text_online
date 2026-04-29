@@ -9,22 +9,10 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '在线记事本';
-
-  @override
-  String get newNote => '新建笔记';
-
-  @override
-  String get save => '保存';
-
-  @override
-  String get delete => '删除';
+  String get appTitle => '记事本';
 
   @override
   String get settings => '设置';
-
-  @override
-  String get privacyPolicy => '隐私政策';
 
   @override
   String get darkMode => '深色模式';
@@ -33,7 +21,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lightMode => '浅色模式';
 
   @override
-  String get systemMode => '系统模式';
+  String get systemMode => '跟随系统';
 
   @override
   String get language => '语言';
@@ -48,136 +36,173 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chinese => '简体中文';
 
   @override
-  String get noNotes => '暂无笔记，创建一个吧！';
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get noNotes => '暂无笔记';
 
   @override
   String get untitled => '无标题';
 
   @override
-  String get confirmDelete => '确定要删除此笔记吗？';
-
-  @override
   String get cancel => '取消';
 
   @override
-  String get ok => '确定';
+  String get delete => '删除';
 
   @override
-  String get privacyPolicyContent =>
-      '此应用将所有笔记存储在您的设备本地。您的数据使用 AES-256 加密，仅在此应用内可读。我们不会将您的数据分享给任何外部服务或第三方。';
+  String get save => '保存';
 
   @override
-  String get selectNotes => '选择笔记';
+  String get confirmDelete => '删除笔记？';
 
   @override
-  String get deleteSelected => '删除所选';
+  String get confirmDeleteMessage => '确定要删除此笔记吗？';
 
   @override
   String confirmDeleteMultiple(Object count) {
-    return '删除 $count 条笔记？';
-  }
-
-  @override
-  String notesDeleted(Object count) {
-    return '已删除 $count 条笔记';
+    return '删除$count条笔记？';
   }
 
   @override
   String selectedCount(Object count) {
-    return '已选 $count 项';
+    return '已选$count项';
   }
+
+  @override
+  String get noteEditorTitle => '笔记';
 
   @override
   String get appLock => '应用锁';
 
   @override
-  String get setPin => '设置 PIN 码';
+  String get pinEnabled => 'PIN已启用';
 
   @override
-  String get changePin => '更改 PIN 码';
+  String get pinDisabled => 'PIN已移除';
 
   @override
-  String get removePin => '移除 PIN 码';
+  String get setPin => '设置PIN';
 
   @override
-  String get pinEnabled => 'PIN 锁已启用';
+  String get changePin => '更改PIN';
 
   @override
-  String get pinDisabled => 'PIN 锁已禁用';
+  String get removePin => '移除PIN';
 
   @override
-  String get pinUnlockTitle => 'Notepad Online';
+  String get pinSetupSuccess => 'PIN设置成功';
 
   @override
-  String get pinEnterPin => '输入 PIN';
+  String get pinChangeSuccess => 'PIN更改成功';
 
   @override
-  String get pinSetPin => '设置 PIN';
+  String get pinUnlockTitle => '记事本';
 
   @override
-  String get pinConfirmPin => '确认 PIN';
+  String get pinSetupTitle => '设置PIN';
 
   @override
-  String get pinEnterCurrentPin => '输入当前 PIN';
+  String get pinChangeTitle => '更改PIN';
 
   @override
-  String get pinEnterNewPin => '输入新 PIN';
+  String get pinEnterPin => '输入您的PIN';
 
   @override
-  String get pinConfirmNewPin => '确认新 PIN';
+  String get pinSetupInstruction => '输入4位数字PIN';
 
   @override
-  String get pinTooManyAttempts => '尝试次数过多';
+  String get pinSetupConfirmInstruction => '确认您的PIN';
 
   @override
-  String get pinMismatch => 'PIN 不匹配';
+  String get pinChangeCurrentInstruction => '输入当前PIN';
 
   @override
-  String pinRemaining(Object attempts) {
-    return '剩余 $attempts 次尝试';
-  }
+  String get pinChangeNewInstruction => '输入新PIN';
 
   @override
-  String pinLockout(Object seconds) {
-    return '请 $seconds 秒后重试';
-  }
+  String get pinChangeConfirmInstruction => '确认新PIN';
 
   @override
-  String get pinAppUnlocked => '已解锁';
+  String get pinMismatch => 'PIN不匹配';
+
+  @override
+  String get pinAppUnlocked => '应用已解锁';
 
   @override
   String get pinLockNow => '立即锁定';
 
   @override
-  String get pinCurrentPinIncorrect => '当前 PIN 不正确';
+  String get pinCurrentPinIncorrect => '当前PIN不正确';
 
   @override
-  String get pinSetupTitle => '创建 PIN';
+  String pinRemaining(Object attempts) {
+    return '还剩$attempts次尝试';
+  }
 
   @override
-  String get pinSetupInstruction => '输入 4 位 PIN 码';
+  String pinLockout(Object seconds) {
+    return '已锁定。$seconds秒后重试';
+  }
 
   @override
-  String get pinSetupConfirmInstruction => '再次输入 PIN 以确认';
+  String get newNote => 'New note';
 
   @override
-  String get pinChangeTitle => '更改 PIN';
+  String get privacyPolicyContent =>
+      'This application stores all your notes locally on your device. Your data is encrypted using AES-256 and can only be read within this application. We do not share your data with external services or third parties.';
 
   @override
-  String get pinChangeCurrentInstruction => '输入当前 PIN';
+  String get errorUnknown => '出了点问题';
 
   @override
-  String get pinChangeNewInstruction => '输入新的 4 位 PIN';
+  String get shadowVault => '暗影保险库';
 
   @override
-  String get pinChangeConfirmInstruction => '确认新 PIN';
+  String get shadowVaultEnabled => '暗影保险库已启用';
 
   @override
-  String get pinSetupSuccess => 'PIN 设置成功';
+  String get shadowVaultDisabled => '暗影保险库已禁用';
 
   @override
-  String get pinChangeSuccess => 'PIN 更改成功';
+  String get shadowVaultSetupSuccess => '暗影保险库PIN设置成功';
 
   @override
-  String get errorUnknown => '发生未知错误';
+  String get shadowVaultChangeSuccess => '暗影保险库PIN更改成功';
+
+  @override
+  String get shadowVaultRemoved => '暗影保险库已移除';
+
+  @override
+  String get enableShadowVault => '启用暗影保险库';
+
+  @override
+  String get disableShadowVault => '移除暗影保险库';
+
+  @override
+  String get shadowVaultPinTitle => '暗影保险库';
+
+  @override
+  String get shadowVaultPinEnter => '输入暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinSetupTitle => '设置暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinSetupInstruction => '为暗影保险库输入4位数字PIN';
+
+  @override
+  String get shadowVaultPinConfirmInstruction => '确认暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinChangeTitle => '更改暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinChangeCurrentInstruction => '输入当前暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinChangeNewInstruction => '输入新暗影保险库PIN';
+
+  @override
+  String get shadowVaultPinChangeConfirmInstruction => '确认新暗影保险库PIN';
 }

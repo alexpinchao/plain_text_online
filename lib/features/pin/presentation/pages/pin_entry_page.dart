@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:plain_text_online/l10n/app_localizations.dart';
 import '../../../../core/di/providers.dart';
+import '../../../../core/security/pin_service.dart';
 import '../controllers/pin_controller.dart';
 
 /// Phase of the change-PIN flow.
@@ -15,7 +16,10 @@ enum _ChangePhase { oldPin, newPin, confirmNewPin }
 /// Supports entry mode (unlock), setup mode (create new PIN),
 /// change mode (verify old, then set new).
 class PinEntryPage extends ConsumerStatefulWidget {
-  const PinEntryPage({super.key});
+  /// If true, this page is for the shadow vault PIN (separate from main app PIN).
+  final bool isShadowPin;
+
+  const PinEntryPage({super.key, this.isShadowPin = false});
 
   @override
   ConsumerState<PinEntryPage> createState() => _PinEntryPageState();
@@ -109,20 +113,20 @@ class _PinEntryPageState extends ConsumerState<PinEntryPage> {
     String title;
     String instruction;
     if (pinState.screen == PinScreen.entry) {
-      title = l10n.pinUnlockTitle;
-      instruction = l10n.pinEnterPin;
+      title = widget.isShadowPin ? l10n.shadowVaultPinTitle : l10n.pinUnlockTitle;
+      instruction = widget.isShadowPin ? l10n.shadowVaultPinEnter : l10n.pinEnterPin;
     } else if (pinState.screen == PinScreen.setup) {
-      title = l10n.pinSetupTitle;
+      title = widget.isShadowPin ? l10n.shadowVaultPinSetupTitle : l10n.pinSetupTitle;
       instruction = _showConfirm
-          ? l10n.pinSetupConfirmInstruction
-          : l10n.pinSetupInstruction;
+          ? (widget.isShadowPin ? l10n.shadowVaultPinConfirmInstruction : l10n.pinSetupConfirmInstruction)
+          : (widget.isShadowPin ? l10n.shadowVaultPinSetupInstruction : l10n.pinSetupInstruction);
     } else {
       // PinScreen.change — 3-phase flow
-      title = l10n.pinChangeTitle;
+      title = widget.isShadowPin ? l10n.shadowVaultPinChangeTitle : l10n.pinChangeTitle;
       instruction = switch (_changePhase) {
-        _ChangePhase.oldPin      => l10n.pinChangeCurrentInstruction,
-        _ChangePhase.newPin      => l10n.pinChangeNewInstruction,
-        _ChangePhase.confirmNewPin => l10n.pinChangeConfirmInstruction,
+        _ChangePhase.oldPin       => widget.isShadowPin ? l10n.shadowVaultPinChangeCurrentInstruction : l10n.pinChangeCurrentInstruction,
+        _ChangePhase.newPin       => widget.isShadowPin ? l10n.shadowVaultPinChangeNewInstruction : l10n.pinChangeNewInstruction,
+        _ChangePhase.confirmNewPin => widget.isShadowPin ? l10n.shadowVaultPinChangeConfirmInstruction : l10n.pinChangeConfirmInstruction,
       };
     }
 
@@ -429,7 +433,11 @@ class _PinEntryPageState extends ConsumerState<PinEntryPage> {
   }
 
   Future<void> _commitSetup(String pin) async {
-    await ref.read(pinControllerProvider.notifier).setPin(pin);
+    if (widget.isShadowPin) {
+      await ref.read(pinControllerProvider.notifier).setShadowPin(pin);
+    } else {
+      await ref.read(pinControllerProvider.notifier).setPin(pin);
+    }
     if (!mounted) return;
     _resetState();
     if (context.mounted) Navigator.of(context).pop();
@@ -440,9 +448,11 @@ class _PinEntryPageState extends ConsumerState<PinEntryPage> {
 
     switch (_changePhase) {
       case _ChangePhase.oldPin:
-        // Verify old PIN
+        // Verify old PIN (shadow-aware)
         final oldPinStr = _pinBuffer.map((d) => d.toString()).join();
-        final valid = await ref.read(pinServiceProvider).verifyPin(oldPinStr);
+        final valid = widget.isShadowPin
+            ? await ref.read(pinServiceProvider).verifyPin(oldPinStr, space: PinSpace.shadow)
+            : await ref.read(pinServiceProvider).verifyPin(oldPinStr);
         if (!mounted) return;
         if (!valid) {
           setState(() {

@@ -7,12 +7,14 @@ enum PinScreen { entry, setup, change }
 /// State for the PIN lock gate.
 ///
 /// - [isUnlocked] : user has successfully entered the correct PIN this session
+/// - [activeSpace] : which [PinSpace] the user unlocked (null if locked)
 /// - [remainingAttempts] : how many more failed attempts before lockout
 /// - [remainingLockoutSeconds] : seconds remaining in cooldown (0 if not locked)
 /// - [error] : optional error message to display
 /// - [screen] : which PIN screen to show (entry, setup, change)
 class PinState {
   final bool isUnlocked;
+  final PinSpace? activeSpace;
   final int remainingAttempts;
   final int remainingLockoutSeconds;
   final String? error;
@@ -20,6 +22,7 @@ class PinState {
 
   const PinState({
     this.isUnlocked = false,
+    this.activeSpace,
     this.remainingAttempts = 5,
     this.remainingLockoutSeconds = 0,
     this.error,
@@ -28,6 +31,8 @@ class PinState {
 
   PinState copyWith({
     bool? isUnlocked,
+    PinSpace? activeSpace,
+    bool clearActiveSpace = false,
     int? remainingAttempts,
     int? remainingLockoutSeconds,
     String? error,
@@ -36,8 +41,10 @@ class PinState {
   }) {
     return PinState(
       isUnlocked: isUnlocked ?? this.isUnlocked,
+      activeSpace: clearActiveSpace ? null : (activeSpace ?? this.activeSpace),
       remainingAttempts: remainingAttempts ?? this.remainingAttempts,
-      remainingLockoutSeconds: remainingLockoutSeconds ?? this.remainingLockoutSeconds,
+      remainingLockoutSeconds:
+          remainingLockoutSeconds ?? this.remainingLockoutSeconds,
       error: clearError ? null : (error ?? this.error),
       screen: screen ?? this.screen,
     );
@@ -76,16 +83,25 @@ class PinController extends StateNotifier<PinState> {
     }
   }
 
+  // ── Check if PIN is set for a specific space ───────────────────
+
+  Future<bool> isPinSetForSpace(PinSpace space) async {
+    return _pinService.isPinSet(space: space);
+  }
+
   // ── Entry ──────────────────────────────────────────────────────
 
   /// Attempt to unlock with [pin].
-  /// On success: marks unlocked, resets attempts.
+  /// Checks both main and shadow PIN spaces in constant time.
+  /// On success: marks unlocked with the matching [PinSpace], resets attempts.
   /// On failure: decrements attempts, sets error.
   Future<void> attemptUnlock(String pin) async {
-    final valid = await _pinService.verifyPin(pin);
-    if (valid) {
+    final matchedSpace =
+        await _pinService.verifyPinAgainstAnySpace(pin);
+    if (matchedSpace != null) {
       state = state.copyWith(
         isUnlocked: true,
+        activeSpace: matchedSpace,
         error: null,
         remainingAttempts: 5,
         remainingLockoutSeconds: 0,
@@ -96,7 +112,7 @@ class PinController extends StateNotifier<PinState> {
       state = state.copyWith(
         remainingAttempts: remaining,
         remainingLockoutSeconds: lockoutSecs,
-        error: null, // errors rendered via remaining/cooldown text instead
+        error: null,
       );
     }
   }
@@ -117,13 +133,74 @@ class PinController extends StateNotifier<PinState> {
     );
   }
 
-  // ── Setup / Change ─────────────────────────────────────────────
+  // ── Setup / Change (main space) ────────────────────────────────
 
   /// Set a new PIN (from setup or change flow).
   /// Returns null on success, or an error message string on failure.
   Future<String?> setPin(String pin) async {
+    return _setPinForSpace(pin, PinSpace.main);
+  }
+
+  /// Change an existing PIN (old pin must be correct).
+  Future<String?> changePin(String oldPin, String newPin) async {
+    return _changePinForSpace(oldPin, newPin, PinSpace.main);
+  }
+
+  /// Remove the PIN (disable lock) — caller must verify first.
+  Future<void> removePin() async {
+    await _pinService.removePin();
+    state = state.copyWith(
+      isUnlocked: true,
+      clearActiveSpace: true,
+      screen: PinScreen.entry,
+      remainingAttempts: 5,
+      remainingLockoutSeconds: 0,
+      error: null,
+    );
+  }
+
+  /// Disable PIN protection after verifying the current PIN.
+  /// Returns `true` if PIN was correct and removed.
+  Future<bool> disablePin(String currentPin) async {
+    final valid = await _pinService.verifyPin(currentPin);
+    if (!valid) return false;
+    await removePin();
+    return true;
+  }
+
+  // ── Setup / Change (shadow space) ──────────────────────────────
+
+  /// Set a new Shadow PIN.
+  Future<String?> setShadowPin(String pin) async {
+    return _setPinForSpace(pin, PinSpace.shadow);
+  }
+
+  /// Change an existing Shadow PIN.
+  Future<String?> changeShadowPin(String oldPin, String newPin) async {
+    return _changePinForSpace(oldPin, newPin, PinSpace.shadow);
+  }
+
+  /// Remove the Shadow PIN (disable vault) — caller must verify first.
+  Future<void> removeShadowPin() async {
+    await _pinService.removePin(space: PinSpace.shadow);
+    // Note: we do NOT auto-lock or change activeSpace here;
+    // the vault is removed, but the user stays in their current session.
+  }
+
+  /// Disable Shadow PIN after verifying the current shadow PIN.
+  /// Returns `true` if PIN was correct and removed.
+  Future<bool> disableShadowPin(String currentPin) async {
+    final valid = await _pinService.verifyPin(currentPin, space: PinSpace.shadow);
+    if (!valid) return false;
+    await removeShadowPin();
+    return true;
+  }
+
+  // ── Internal space-aware helpers ───────────────────────────────
+
+  Future<String?> _setPinForSpace(String pin, PinSpace space) async {
     try {
-      await _pinService.setPin(pin);
+      await _pinService.setPin(pin, space: space);
       state = state.copyWith(
         screen: PinScreen.entry,
         error: null,
@@ -135,10 +212,10 @@ class PinController extends StateNotifier<PinState> {
     }
   }
 
-  /// Change an existing PIN (old pin must be correct).
-  Future<String?> changePin(String oldPin, String newPin) async {
+  Future<String?> _changePinForSpace(
+      String oldPin, String newPin, PinSpace space) async {
     try {
-      await _pinService.changePin(oldPin, newPin);
+      await _pinService.changePin(oldPin, newPin, space: space);
       state = state.copyWith(
         screen: PinScreen.entry,
         error: null,
@@ -153,30 +230,9 @@ class PinController extends StateNotifier<PinState> {
     }
   }
 
-  /// Remove the PIN (disable lock) — caller must verify first.
-  Future<void> removePin() async {
-    await _pinService.removePin();
-    state = state.copyWith(
-      isUnlocked: true,
-      screen: PinScreen.entry,
-      remainingAttempts: 5,
-      remainingLockoutSeconds: 0,
-      error: null,
-    );
-  }
-
-  /// Disable PIN protection after verifying the current PIN.
-  /// Returns `true` if PIN was correct and removed.
-  /// Returns `false` if PIN was incorrect.
-  Future<bool> disablePin(String currentPin) async {
-    final valid = await _pinService.verifyPin(currentPin);
-    if (!valid) return false;
-    await removePin();
-    return true;
-  }
+  // ── Screen navigation ─────────────────────────────────────────
 
   /// Navigate to setup screen (create a new PIN).
-  /// Resets attempt counters so no stale lockout bleeds in.
   void goToSetup() {
     state = state.copyWith(
       screen: PinScreen.setup,
