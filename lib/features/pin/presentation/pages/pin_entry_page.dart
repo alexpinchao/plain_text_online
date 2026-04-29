@@ -70,7 +70,7 @@ class _PinEntryPageState extends ConsumerState<PinEntryPage> {
 
     return Scaffold(
       body: SafeArea(
-        child: pinState.isUnlocked
+        child: pinState.isUnlocked && pinState.screen == PinScreen.entry
             ? _buildUnlockedContent(theme)
             : _buildLockedContent(theme, pinState, showNumpad),
       ),

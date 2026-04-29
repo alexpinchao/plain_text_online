@@ -19,6 +19,7 @@ class NotesPage extends ConsumerWidget {
     final selectedIds = ref.watch(selectedNoteIdsProvider);
     final l10n = AppLocalizations.of(context)!;
     final isSelectMode = selectedIds.isNotEmpty;
+    final pinState = ref.watch(pinControllerProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -65,7 +66,7 @@ class NotesPage extends ConsumerWidget {
                       }
                     },
             ),
-          if (!isSelectMode)
+          if (!isSelectMode) ...[
             IconButton(
               icon: const Icon(Icons.settings_outlined),
               onPressed: () {
@@ -75,6 +76,15 @@ class NotesPage extends ConsumerWidget {
                 );
               },
             ),
+            if (pinState.isUnlocked)
+              IconButton(
+                icon: const Icon(Icons.lock_outline),
+                tooltip: l10n.pinLockNow,
+                onPressed: () {
+                  ref.read(pinControllerProvider.notifier).lock();
+                },
+              ),
+          ],
         ],
       ),
       body: notesAsync.when(
