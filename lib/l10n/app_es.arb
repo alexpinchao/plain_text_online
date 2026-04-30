@@ -1,5 +1,5 @@
 {
-  "appTitle": "Notepad Online",
+  "appTitle": "Encrypted Notes",
   "@appTitle": {
     "description": "The title of the application"
   },
@@ -32,7 +32,7 @@
   "removePin": "Eliminar PIN",
   "pinEnabled": "Bloqueo PIN activado",
   "pinDisabled": "Bloqueo PIN desactivado",
-  "pinUnlockTitle": "Notepad Online",
+  "pinUnlockTitle": "Encrypted Notes",
   "pinEnterPin": "Ingrese PIN",
   "pinSetPin": "Establecer PIN",
   "pinConfirmPin": "Confirmar PIN",

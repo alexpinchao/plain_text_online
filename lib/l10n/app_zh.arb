@@ -1,5 +1,5 @@
 {
-  "appTitle": "记事本",
+  "appTitle": "Encrypted Notes",
   "settings": "设置",
   "darkMode": "深色模式",
   "lightMode": "浅色模式",
@@ -28,7 +28,7 @@
   "pinSetupSuccess": "PIN设置成功",
   "pinChangeSuccess": "PIN更改成功",
   "pinDisabled": "PIN已移除",
-  "pinUnlockTitle": "记事本",
+  "pinUnlockTitle": "Encrypted Notes",
   "pinSetupTitle": "设置PIN",
   "pinChangeTitle": "更改PIN",
   "pinEnterPin": "输入您的PIN",

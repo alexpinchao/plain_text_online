@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Notepad';
+  String get appTitle => 'Encrypted Notes';
 
   @override
   String get settings => 'Settings';
@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinChangeSuccess => 'PIN changed successfully';
 
   @override
-  String get pinUnlockTitle => 'Notepad';
+  String get pinUnlockTitle => 'Encrypted Notes';
 
   @override
   String get pinSetupTitle => 'Set PIN';

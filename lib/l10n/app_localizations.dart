@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Notepad'**
+  /// **'Encrypted Notes'**
   String get appTitle;
 
   /// No description provided for @settings.
@@ -271,7 +271,7 @@ abstract class AppLocalizations {
   /// No description provided for @pinUnlockTitle.
   ///
   /// In en, this message translates to:
-  /// **'Notepad'**
+  /// **'Encrypted Notes'**
   String get pinUnlockTitle;
 
   /// No description provided for @pinSetupTitle.

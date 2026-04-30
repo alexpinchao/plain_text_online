@@ -40,13 +40,13 @@ void main() async {
   runApp(
     UncontrolledProviderScope(
       container: container,
-      child: const NotepadApp(),
+      child: const EncryptedNotesApp(),
     ),
   );
 }
 
-class NotepadApp extends ConsumerWidget {
-  const NotepadApp({super.key});
+class EncryptedNotesApp extends ConsumerWidget {
+  const EncryptedNotesApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -1,6 +1,6 @@
 {
-    "name": "plain_text_online",
-    "short_name": "plain_text_online",
+    "name": "Encrypted Notes",
+    "short_name": "Encrypted Notes",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

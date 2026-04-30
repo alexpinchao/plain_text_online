@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '记事本';
+  String get appTitle => 'Encrypted Notes';
 
   @override
   String get settings => '设置';
@@ -97,7 +97,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinChangeSuccess => 'PIN更改成功';
 
   @override
-  String get pinUnlockTitle => '记事本';
+  String get pinUnlockTitle => 'Encrypted Notes';
 
   @override
   String get pinSetupTitle => '设置PIN';
