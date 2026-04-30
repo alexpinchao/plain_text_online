@@ -18,6 +18,8 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   late TextEditingController _contentController;
   Timer? _autoSaveTimer;
   bool _isDisposed = false;
+  /// ID captured after the first save so subsequent auto-saves update the same note.
+  String? _savedNoteId;
 
   @override
   void initState() {
@@ -27,6 +29,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
         : ref.read(selectedNoteProvider);
     _titleController = TextEditingController(text: note?.title ?? '');
     _contentController = TextEditingController(text: note?.content ?? '');
+    _savedNoteId = note?.id;
 
     _titleController.addListener(_onTextChanged);
     _contentController.addListener(_onTextChanged);
@@ -34,27 +37,25 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
 
   void _onTextChanged() {
     _autoSaveTimer?.cancel();
-    _autoSaveTimer = Timer(const Duration(seconds: 2), _save);
+    _save();
   }
 
   Future<void> _save() async {
     if (_isDisposed) return;
-    final note = widget.isShadowVault
-        ? ref.read(shadowSelectedNoteProvider)
-        : ref.read(selectedNoteProvider);
     final title = _titleController.text;
     final content = _contentController.text;
-
-    if (title.isEmpty && content.isEmpty) return;
 
     final controller = widget.isShadowVault
         ? ref.read(shadowNotesControllerProvider.notifier)
         : ref.read(notesControllerProvider.notifier);
-    await controller.saveNote(
-      id: note?.id,
+    final savedId = await controller.saveNote(
+      id: _savedNoteId,
       title: title,
       content: content,
     );
+    if (_savedNoteId == null && savedId.isNotEmpty) {
+      _savedNoteId = savedId;
+    }
   }
 
   @override
@@ -68,6 +69,14 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
     super.dispose();
   }
 
+  /// Saves immediately and pops the screen. Called from the back button and
+  /// system navigation so the note is persisted before the widget is torn down.
+  Future<void> _saveAndPop() async {
+    await _save();
+    if (!mounted) return;
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -75,17 +84,27 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
         ? ref.watch(shadowSelectedNoteProvider)
         : ref.watch(selectedNoteProvider);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(note == null ? l10n.newNote : l10n.appTitle),
-        actions: [
-          if (note != null)
-            IconButton(
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () => _confirmDelete(context),
-            ),
-        ],
-      ),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _saveAndPop();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(note == null ? l10n.newNote : l10n.appTitle),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: _saveAndPop,
+          ),
+          actions: [
+            if (note != null)
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _confirmDelete(context),
+              ),
+          ],
+        ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Column(
@@ -114,6 +133,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -121,13 +141,13 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: Text(l10n.delete),
         content: Text(l10n.confirmDelete),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
           TextButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
             child: Text(l10n.delete),
           ),
@@ -142,8 +162,8 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
             ? ref.read(shadowNotesControllerProvider.notifier)
             : ref.read(notesControllerProvider.notifier);
         await controller.deleteNote(noteId);
-        if (!context.mounted) return;
-        Navigator.pop(context);
+        if (!mounted) return;
+        Navigator.of(this.context).pop();
       }
     }
   }

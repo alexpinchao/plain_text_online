@@ -24,7 +24,7 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
     }
   }
 
-  Future<void> saveNote({
+  Future<String> saveNote({
     String? id,
     required String title,
     required String content,
@@ -35,8 +35,9 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
         : null;
     final createdAt = existingNote?.createdAt ?? now;
 
+    final noteId = id ?? const Uuid().v4();
     final note = Note(
-      id: id ?? const Uuid().v4(),
+      id: noteId,
       title: title,
       content: content,
       createdAt: createdAt,
@@ -46,8 +47,10 @@ class NotesController extends StateNotifier<AsyncValue<List<Note>>> {
     try {
       await _repository.saveNote(note, vaultId: _vaultId);
       await loadNotes();
+      return noteId;
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
+      rethrow;
     }
   }
 

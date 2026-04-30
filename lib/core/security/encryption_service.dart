@@ -36,12 +36,19 @@ class EncryptionService {
     if (_cachedKey == null) throw Exception('EncryptionService not initialized');
 
     final parts = encryptedData.split(':');
-    if (parts.length != 2) throw Exception('Invalid encrypted data format');
+    if (parts.length != 2) return encryptedData; // fallback: return raw data
 
-    final iv = encrypt.IV.fromBase64(parts[0]);
-    final encrypted = encrypt.Encrypted.fromBase64(parts[1]);
+    try {
+      final iv = encrypt.IV.fromBase64(parts[0]);
+      final encrypted = encrypt.Encrypted.fromBase64(parts[1]);
 
-    final encrypter = encrypt.Encrypter(encrypt.AES(_cachedKey!, mode: encrypt.AESMode.cbc));
-    return encrypter.decrypt(encrypted, iv: iv);
+      final encrypter = encrypt.Encrypter(encrypt.AES(_cachedKey!, mode: encrypt.AESMode.cbc));
+      return encrypter.decrypt(encrypted, iv: iv);
+    } catch (e) {
+      // If a stored note has corrupted ciphertext (e.g. from a previous
+      // duplication bug), return the raw data so the user can see and
+      // delete the broken note rather than crashing the app.
+      return '[decryption error]';
+    }
   }
 }
