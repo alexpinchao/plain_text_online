@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,9 +7,20 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Redirect build output to <project>/build/app/ where Flutter CLI expects artifacts.
+// This fixes the cross-drive path resolution bug on Windows with F:\ drive.
+layout.buildDirectory.set(file("${rootProject.projectDir.parent}/build/app"))
+
+// Load signing configuration from key.properties
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
 android {
     namespace = "com.example.plain_text_online"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = "27.0.12077973"
 
     compileOptions {
@@ -25,16 +38,31 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String?
+            // PKCS12 keystores created by keytool reuse the store password as the
+            // key password unless set explicitly. Using the store password here
+            // works for the vast majority of Flutter signing setups.
+            val sp = keystoreProperties["storePassword"] as String?
+            keyPassword = sp
+            storeFile = keystoreProperties["storeFile"]?.let { rootProject.file(it) }
+            storePassword = sp
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
+            // Minification disabled for first release.
+            // Enable after verifying R8 keep-rules on internal testing track.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
